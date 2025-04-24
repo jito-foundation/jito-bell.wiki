@@ -1,4 +1,4 @@
-# Jito-Bell Deployment Guide
+## Overview
 
 This guide covers how to deploy the Jito-Bell notification system on a production server using systemd for service management.
 
