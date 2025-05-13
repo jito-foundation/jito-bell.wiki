@@ -64,7 +64,18 @@ programs:
 
 ## Getting Started
 
-### Create `jito_bell_config.yaml`
+### Create `.env` file
+
+Copy `.env.sample` to `.env`
+
+```txt
+ENDPOINT={RPC_URL}
+X_TOKEN={X_TOKEN}
+ACCOUNT_INCLUDE=SPoo1Ku8WFXoNDMHPsrGSTSG1Y47rzgn41SLUNakuHy,Vau1t6sLNxnzB7ZDsef8TLbPLfyZMYXH8WTNqUdm9g8
+CONFIG_FILE=./jito_bell_config.yaml
+```
+
+### Create `jito_bell_config.yaml` file
 
 Copy `jito_bell_config.sample.yaml` to `jito_bell_config.yaml`
 
@@ -119,7 +130,7 @@ message_templates:
 ### Build
 
 ```bash
-docker build -t jito-bell .
+cargo build --release
 ```
 
 ### Run Jito Bell app
@@ -127,9 +138,5 @@ docker build -t jito-bell .
 We need rpc url for running Jito Bell app.
 
 ```bash
-docker run jito-bell \
-  -e "https://your-endpoint.com" \
-  -x-token "your-token-here" \
-  -account-include SPoo1Ku8WFXoNDMHPsrGSTSG1Y47rzgn41SLUNakuHy \
-  -config-file /etc/jito-bell/jito_bell_config.yaml
+cargo run --release
 ```
